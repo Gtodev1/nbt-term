@@ -1,0 +1,6 @@
+<resources>
+    <usb-accessory
+        manufacturer="NBTFoundry"
+        model="NBTTerm"
+        version="0.1" />
+</resources>

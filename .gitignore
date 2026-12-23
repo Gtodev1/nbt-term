@@ -1,0 +1,11 @@
+daemon/build/
+*.o
+*.apk
+*.aab
+*.keystore
+*.jks
+.gradle/
+build/
+local.properties
+__pycache__/
+*.pyc
