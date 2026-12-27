@@ -43,7 +43,7 @@ class UsbBridgeService : Service() {
         )
         notificationManager.createNotificationChannel(channel)
         val notification = Notification.Builder(this, channelId)
-            .setSmallIcon(android.R.drawable.stat_sys_data_usb)
+            .setSmallIcon(R.drawable.ic_usb)
             .setContentTitle("NBT Term bridge")
             .setContentText("Waiting for local terminal connection")
             .setOngoing(true)
