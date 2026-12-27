@@ -39,7 +39,15 @@ class UsbBridgeActivity : Activity() {
         if (!usbManager.hasPermission(accessory)) {
             val flags = PendingIntent.FLAG_IMMUTABLE
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                registerReceiver(permissionReceiver, IntentFilter(ACTION_USB_PERMISSION))
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    registerReceiver(
+                        permissionReceiver,
+                        IntentFilter(ACTION_USB_PERMISSION),
+                        Context.RECEIVER_NOT_EXPORTED
+                    )
+                } else {
+                    registerReceiver(permissionReceiver, IntentFilter(ACTION_USB_PERMISSION))
+                }
                 val permissionIntent = PendingIntent.getBroadcast(
                     this,
                     0,
